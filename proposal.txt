@@ -1,0 +1,1167 @@
+
+================================================================================
+FILE: Enterprise Ecommerce & Erp System – Development Proposal (next.pdf
+================================================================================
+Number of pages: 18
+
+--- Page 1 ---
+Enterprise Ecommerce & ERP System (Next.js)
+Complete Software Development Proposal & Requirement
+Documentation
+1. Project Overview
+Project Name:  Enterprise Ecommerce & ERP Platform (Web-based)
+Objective:  To build a  full-scale, Shopify-level ecommerce platform combined with an ERP-grade
+Admin System , optimized for the Bangladesh ecommerce ecosystem, capable of handling COD-heavy
+operations, fraud control, courier automation, manual payments, inventory & accounting , and a
+fully internal website-based messaging & support system (no third-party messaging APIs) .
+The system must support  online + offline sales , scale to enterprise volume, and reduce long-term
+operational cost through automation.
+2. Core Business Goals
+Launch and scale ecommerce operations without platform dependency (Shopify/Woo)
+Centralize sales, logistics, inventory, finance, fraud & support  in one system
+Reduce COD losses and operational errors
+Enable non-technical teams to operate the business
+Maintain ownership of data, logic, and workflows
+3. Technology Stack (Mandatory)
+Frontend & Admin
+Next.js (App Router)
+TypeScript
+TailwindCSS + Component Library (shadcn/ui or equivalent)
+Responsive & Mobile-first UI
+Backend
+Next.js Route Handlers (API)
+Node.js runtime
+Modular service-based architecture
+Database
+PostgreSQL
+Prisma ORM• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1
+
+--- Page 2 ---
+Realtime & Background
+WebSocket (Self-hosted – no third-party messaging APIs)
+Redis + BullMQ (jobs, queues, notifications, sync)
+Storage
+S3-compatible object storage (product images, payment proofs, attachments)
+Security
+Role-Based Access Control (RBAC)
+Audit logs
+Rate limiting
+Secure authentication
+4. System Architecture (High Level)
+Storefront (Customer-facing Website)
+Customer Account Dashboard
+Admin ERP Panel
+API Layer (Business logic)
+Realtime Messaging Engine (WebSocket)
+Background Workers (jobs, reports, sync)
+Central Database
+5. Storefront Features (Customer Side)
+5.1 Core Pages
+Home (slider , banners, featured, flash sale)
+Category & Sub-category browsing
+Product listing with filters
+Product details (variants, stock, delivery ETA)
+Search bar & mobile menu
+Cart & Wishlist
+Checkout (Guest + Registered)
+Manual payment (bKash/Nagad/Rocket proof upload)
+Order tracking page
+CMS pages (About, Privacy, Returns, Terms)
+5.2 Customer Account
+Registration/Login
+Order history & tracking
+Address management
+Return/Exchange requests
+Ratings & reviews (verified purchase)
+Notification center• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+2
+
+--- Page 3 ---
+Support tickets & live chat (website-only)
+6. Admin ERP Panel – Complete Modules
+6.1 Live Dashboard
+Sales (Today/Month/Custom)
+Orders by status
+COD due vs collected
+Profit overview
+Low stock alerts
+Fraud alerts
+Advanced charts & date comparison
+6.2 Order Management
+Order lifecycle (Draft → Delivered → RTO/Return)
+Guest & registered orders
+Manual order edit
+Bulk actions
+Invoice & packing slip
+Shipping labels
+Split shipment
+Order activity timeline (audit)
+6.3 Product & Inventory Management
+Products & variants
+Collections (manual & smart)
+Real-time stock tracking
+Stock ledger
+Low stock alerts
+Multi-warehouse ready
+Damage & return stock handling
+6.4 Purchase Order & Procurement
+Supplier management
+Auto PO generation (low stock based)
+PDF purchase orders
+Receiving workflow
+Cost averaging
+6.5 Customer Management (CRM)
+Customer profiles
+Order history & LTV
+Tags (VIP/Fraud)
+Notes & internal flags
+Blacklist / whitelist• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+3
+
+--- Page 4 ---
+6.6 Payment Management (Manual & COD)
+Manual payment verification queue
+Proof upload review
+Duplicate transaction detection
+Partial/advance payments
+Refund & store credit
+6.7 Fraud & Risk Management
+COD risk scoring
+Duplicate phone/address/IP detection
+RTO analytics
+Fraud review queue
+Rule-based fraud flags
+6.8 Courier & Shipping Automation
+Steadfast integration
+Auto consignment creation
+Label printing
+Tracking sync
+Delivery attempt log
+RTO handling
+Shipping zones & rates
+6.9 Accounts & Finance (ERP-lite)
+Income & expense tracking
+Courier cost reconciliation
+COD reconciliation
+Profit per order/product
+Cash flow reports
+Export PDF/Excel
+6.10 Marketing & Growth
+Coupon & discount management
+Flash sales
+Referral & loyalty system
+Abandoned cart recovery
+UTM attribution
+Pixel & server-side tracking readiness
+6.11 Website Customization
+Banner & slider manager
+Homepage section control
+Menu & mega menu
+CMS pages
+Blog & SEO content• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+4
+
+--- Page 5 ---
+6.12 Support Ticket System
+Order-linked tickets
+Priority & SLA
+Agent assignment
+Internal notes
+Resolution tracking
+6.13 Website Messaging System (NO External APIs)
+Mandatory Requirement  - No WhatsApp / SMS / Messenger APIs
+Features  - Website-only real-time chat - Customer ↔ Support ↔ Admin messaging - Unified inbox -
+Order-linked conversations - Reply templates with variables - Attachments (images, PDFs) - Agent notes
+(internal) - Full conversation history per customer
+6.14 POS (Online + Offline)
+Barcode-based POS UI
+Offline sales entry
+Unified inventory sync
+POS receipts
+POS sales reports
+6.15 Admin PWA
+Mobile-friendly admin
+Push notifications (browser-based)
+Order & stock alerts
+Quick approvals
+6.16 Reports & Analytics
+Sales & profit reports
+Inventory valuation
+Courier performance
+Fraud & RTO analytics
+Customer cohorts
+Scheduled report exports
+6.17 Settings, Roles & Security
+Role-based access control
+Permission matrix
+Audit logs (who did what & when)
+Two-factor authentication
+Backup & restore
+System health monitoring• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+5
+
+--- Page 6 ---
+7. Notifications (No Messaging APIs)
+Supported
+In-app notification bell
+Real-time dashboard alerts
+PWA push notifications
+Email (SMTP configurable)
+Not Required
+WhatsApp
+SMS
+Messenger
+8. Non-Functional Requirements
+High performance (Core Web Vitals)
+Scalable architecture
+Secure data handling
+Daily backups
+Error logging & monitoring
+Queue-based background jobs
+Clean code & documentation
+9. Deliverables Expected from Software Company
+Complete source code (frontend + backend)
+Database schema (Prisma)
+API documentation
+Admin & Storefront UI
+Role & permission system
+Deployment guide
+Basic user manual
+Test cases & QA report
+10. Ownership & IP
+Full ownership of source code
+No proprietary lock-in
+No third-party messaging dependency
+11. Evaluation Criteria for Vendor
+Experience with Next.js & ERP systems• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+• 
+• 
+• 
+• 
+6
+
+--- Page 7 ---
+Ability to handle large scope
+Clean architecture & documentation
+Post-launch support capability
+Clear timeline & milestone planning
+12. Final Statement
+This project is not a basic ecommerce website .
+It is a full business operating system  combining:
+Ecommerce + ERP + CRM + Logistics + Finance + Support + Messaging
+The selected software company must treat this as a long-term enterprise-grade system , not a quick
+MVP build.
+Annex A — Database Scope (Prisma / PostgreSQL)
+The  vendor  must  deliver  a  complete  Prisma  schema  with  migrations.  Below  is  the
+required  domain  model  scope  (tables/entities).  Exact  field  naming  can  vary,  but
+relationships and constraints must be preserved.
+A1. Identity & Access (RBAC)
+User  (admin/staff accounts)
+Role
+Permission
+RolePermission  (many-to-many)
+UserRole  (many-to-many)
+Session  (if using Auth.js/NextAuth)
+AuditLog  (actor , action, entity, before/after JSON, IP, userAgent)
+A2. Customers & Profiles
+Customer  (name, phone, email optional, status)
+CustomerAddress  (multiple addresses)
+CustomerTag  / Tag
+CustomerNote  (internal)
+CustomerDevice  (optional: device fingerprint hash)
+CustomerBlacklist  (phone/address/device/IP)
+A3. Catalog
+Category  (parentId for subcategory)
+Brand  (optional)
+Product
+ProductVariant  (size/color etc)
+ProductImage• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+7
+
+--- Page 8 ---
+ProductAttribute  / ProductAttributeValue  (optional normalized)
+Collection  (manual & smart)
+CollectionRule  (for smart collections)
+ProductCollection  (many-to-many)
+A4. Pricing & Promotions
+Coupon
+CouponRule  (min spend, category, customer segment)
+CouponRedemption
+Discount  (flash sale/automatic)
+FlashSale  + FlashSaleItem
+LoyaltyAccount  + LoyaltyTransaction
+ReferralProgram  + ReferralInvite  + ReferralReward  (optional)
+A5. Cart & Checkout
+Cart
+CartItem
+Wishlist
+WishlistItem
+CheckoutSession  (optional: abandoned cart tracking)
+A6. Orders
+Order
+OrderItem
+OrderAddressSnapshot
+OrderDiscountSnapshot
+OrderTag
+OrderStatusHistory  (timeline)
+Invoice  (numbering, PDF reference)
+Shipment  (supports split shipment)
+ShipmentItem
+A7. Payments (Manual + COD)
+Payment  (method, status)
+ManualPaymentProof  (trxId, screenshot/fileId)
+PaymentReview  (approved/rejected, reviewer , notes)
+Refund
+StoreCreditWallet  + StoreCreditTransaction
+A8. Courier & Tracking (Steadfast)
+CourierProvider
+Consignment  (courier booking record)
+ConsignmentLabel  (PDF file reference)
+TrackingEvent  (status timeline)
+DeliveryAttempt  (optional)
+RTOCase  (return-to-origin)• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+8
+
+--- Page 9 ---
+A9. Inventory, Warehouses, Procurement
+Warehouse
+StockItem  (variantId + warehouseId)
+StockLedgerEntry  (in/out/adjust; reference order/PO/return)
+Supplier
+PurchaseOrder
+PurchaseOrderItem
+GoodsReceipt  + GoodsReceiptItem  (receiving)
+InventoryValuationSnapshot  (optional)
+A10. Returns & Exchanges
+ReturnRequest
+ReturnItem
+ReturnQC  (condition checks)
+ExchangeRequest  (optional)
+A11. Support & Website-only Messaging (NO External APIs)
+SupportTicket  (linked to order/customer)
+TicketMessage  (threaded messages)
+TicketSLA  (optional)
+TicketAssignment
+MessagingThread  (customer↔support chat, order-linked optional)
+Message  (text + attachments)
+MessageAttachment  (fileId)
+ReplyTemplate  (with variables)
+InternalAgentNote  (hidden from customer)
+A12. Notifications (In-app + PWA push)
+Notification  (recipient, type, payload, readAt)
+NotificationPreference
+WebPushSubscription  (for PWA push)
+A13. Content & Customization
+Banner
+Menu  + MenuItem
+CMSPage
+BlogPost  (optional)
+ThemeSetting
+A14. POS
+POSSession
+POSSale
+POSSaleItem
+POSPayment• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+9
+
+--- Page 10 ---
+A15. Finance
+IncomeEntry
+ExpenseEntry
+ExpenseCategory
+CODReconciliationBatch
+A16. Files
+FileObject  (S3 key/url, mime, size, owner)
+Data  Integrity  Requirements  -  Soft  delete  for  critical  tables  (Order ,  Customer ,  Product)  -  Unique
+constraints: order number , invoice number , trxId (per method), SKU - Indexing: (createdAt), (status),
+(customerId), (phone), (orderId) - Strict audit logging for: orders, payments, refunds, stock adjustments,
+roles
+Annex B — API Contract (Route Handlers)
+Vendor  must  provide  OpenAPI-style  documentation  (Swagger  or  markdown)  for  all
+endpoints. Below is the minimum endpoint map.
+B1. Auth & Session
+POST /api/auth/login
+POST /api/auth/logout
+POST /api/auth/register  (customer)
+GET /api/me
+B2. Storefront
+GET /api/store/categories
+GET /api/store/products  (filters, pagination)
+GET /api/store/products/:id
+GET /api/store/search?q=
+POST /api/store/cart/items
+PATCH /api/store/cart/items/:id
+DELETE /api/store/cart/items/:id
+POST /api/store/wishlist/items
+POST /api/store/checkout  (guest + customer)
+GET /api/store/orders/:id/tracking  (customer view)
+POST /api/store/payments/manual-proof  (upload trx + file)
+POST /api/store/reviews  (verified)
+B3. Admin — Dashboard & Reports
+GET /api/admin/dashboard/kpis?from=&to=
+GET /api/admin/dashboard/charts?from=&to=&groupBy=
+GET /api/admin/reports/sales
+GET /api/admin/reports/profit
+GET /api/admin/reports/inventory-valuation• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+10
+
+--- Page 11 ---
+GET /api/admin/reports/courier-performance
+GET /api/admin/reports/rto-fraud
+B4. Admin — Orders
+GET /api/admin/orders  (filters)
+POST /api/admin/orders  (draft/manual)
+GET /api/admin/orders/:id
+PATCH /api/admin/orders/:id
+POST /api/admin/orders/:id/status  (transition)
+POST /api/admin/orders/bulk  (bulk actions)
+GET /api/admin/orders/:id/invoice  (generate/preview)
+B5. Admin — Products, Categories, Collections
+GET/POST/PATCH/DELETE /api/admin/products
+GET/POST/PATCH/DELETE /api/admin/categories
+GET/POST/PATCH/DELETE /api/admin/collections
+B6. Admin — Inventory & Procurement
+POST /api/admin/inventory/adjust
+GET /api/admin/inventory/ledger
+GET/POST/PATCH /api/admin/purchase-orders
+POST /api/admin/purchase-orders/:id/receive
+B7. Admin — Payments
+GET /api/admin/payments/queue
+POST /api/admin/payments/:id/approve
+POST /api/admin/payments/:id/reject
+POST /api/admin/refunds
+B8. Admin — Courier (Steadfast)
+POST /api/admin/courier/steadfast/book  (single/bulk)
+GET /api/admin/courier/steadfast/label/:consignmentId
+POST /api/admin/courier/steadfast/sync  (manual trigger)
+GET /api/admin/courier/consignments
+B9. Admin — Fraud
+GET /api/admin/fraud/queue
+POST /api/admin/fraud/blacklist
+DELETE /api/admin/fraud/blacklist/:id
+GET /api/admin/fraud/rules
+PATCH /api/admin/fraud/rules
+B10. Support + Messaging (Website-only)
+GET/POST /api/admin/support/tickets
+GET/PATCH /api/admin/support/tickets/:id• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+11
+
+--- Page 12 ---
+POST /api/admin/support/tickets/:id/messages
+GET/POST /api/admin/messaging/threads
+GET/PATCH /api/admin/messaging/threads/:id
+POST /api/admin/messaging/threads/:id/messages
+GET/POST /api/admin/messaging/templates
+B11. Notifications
+GET /api/notifications  (customer/admin)
+POST /api/notifications/read
+POST /api/push/subscribe  (PWA)
+B12. Content/Customization
+GET/POST/PATCH /api/admin/customize/banners
+GET/POST/PATCH /api/admin/customize/menus
+GET/POST/PATCH /api/admin/customize/pages
+B13. Settings & RBAC
+GET/POST /api/admin/settings/general
+GET/POST /api/admin/settings/shipping
+GET/POST /api/admin/settings/payments
+GET/POST /api/admin/settings/roles
+GET /api/admin/audit-logs
+API Quality Requirements  - Standard error format - Pagination standard - Idempotency for courier
+booking & payment approval - Server-side validation (zod/class-validator) - Rate limiting on auth &
+uploads
+Annex C — Admin Routes + Permission Matrix (Vendor must
+implement)
+Company  must  implement  a  permission-driven  UI:  if  a  user  lacks  permission,  hide
+module and block API.
+Core Roles
+Admin : all permissions
+Manager : orders/products/courier/customization (no finance)
+Accountant : finance/payments/reports (no product deletion)
+Support : tickets/messaging/customers (read-only orders)
+Warehouse : inventory/packing/labels (no prices/finance)
+Marketing : coupons/flash sales/content/reports (marketing only)
+Permission Groups (examples)
+orders.read , orders.write , orders.bulk , orders.refund
+payments.review , payments.approve , payments.reject
+products.manage , inventory.adjust , procurement.manage• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+12
+
+--- Page 13 ---
+courier.book , courier.labels , courier.sync
+finance.view , finance.write , reports.export
+support.tickets.manage , messaging.manage
+settings.manage , roles.manage , audit.view
+Critical:  Every state-changing action must be logged in AuditLog .
+Annex D — Milestones, Timeline & Vendor Proposal Format
+Vendor must propose milestones with clear deliverables and acceptance criteria.
+D1. Milestone Template (Required)
+For each milestone, vendor must provide: - Scope modules - Screens delivered - APIs delivered - Tests
+delivered - Deployment to staging - Acceptance checklist
+D2. Suggested Milestones (Full Build at Once)
+M1: Foundation (Weeks 1–2)  - Auth (customer/admin), RBAC, core layout, database setup, storage -
+Products/categories baseline, customer registration/login
+M2: Commerce Core (Weeks 3–5)  - Cart, checkout (guest + user), order creation, order list/detail -
+Manual payment proof upload + review queue
+M3: Ops & Courier (Weeks 6–7)  - Order workflow, invoices/packing slips, labels - Steadfast booking +
+tracking sync + RTO basics
+M4: Inventory & Procurement (Weeks 8–9)  - Stock ledger , adjustments, low stock alerts - Suppliers +
+Purchase Orders + receiving + cost averaging
+M5: Fraud + Finance (Weeks 10–11)  - Risk scoring, blacklist/whitelist, fraud queue - Accounts (income/
+expense), COD reconciliation, profit reports
+M6:  Marketing  +  Customization  (Weeks  12–13)  -  Coupons/flash  sale/loyalty/referral  (as  agreed)  -
+Banners/menus/pages/blog
+M7:  Support  +  Website  Messaging  (Weeks  14–15)  -  Tickets  +  SLA  +  assignments  -  Website-only
+realtime messaging + templates + attachments - In-app notifications + web push subscription
+M8: POS + Reports + Hardening (Weeks 16–18)  - POS module, receipts, POS reporting - Final report
+suite, exports - Security hardening, performance, QA, UAT, production release
+D3. Payment Plan Recommendation
+20% kickoff
+20% after M2
+20% after M4
+20% after M6
+20% after production + 2 weeks stabilization• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+13
+
+--- Page 14 ---
+D4. Acceptance Criteria (Must)
+All critical flows pass: checkout, manual payment verification, courier booking, returns/RTO,
+stock integrity, role restrictions
+No critical security issues
+Performance: store pages load fast, admin usable on mobile
+Documentation: API + deployment + admin user manual
+Annex E — Testing & QA Requirements
+Critical Test Suites
+Checkout end-to-end (guest + logged)
+Payment proof upload & approval/reject
+Order status transitions & audit logs
+Steadfast booking + label printing + tracking sync
+Stock ledger accuracy under multiple orders
+PO receiving & cost averaging
+Fraud rule triggers & overrides
+Finance reconciliation & profit accuracy
+Support ticket workflow
+Website messaging realtime + attachments
+RBAC restriction tests
+Required QA Deliverables
+Test case sheet
+Bug tracker access
+UAT checklist
+Release notes per milestone
+Annex F — Deployment, Environments & Ops
+Environments
+Local dev
+Staging (always-on)
+Production
+CI/CD
+Automated build + migration + deploy
+Separate secrets per environment
+Observability
+Error logging (server + client)
+Request logging (admin APIs)
+Job/queue monitoring• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+14
+
+--- Page 15 ---
+End of Document
+13. Database Architecture (Prisma + PostgreSQL)
+The  system  will  use  PostgreSQL  with  Prisma  ORM .  Below  is  the  high-level  database  schema
+breakdown . The final implementation must normalize data, enforce relations, and support scalability.
+13.1 Core Auth & Users
+User (id, name, email, phone, password, role, status)
+Role (Admin, Manager , Accountant, Support, Warehouse, Marketing)
+Permission (module, action)
+UserRole
+AuditLog (user_id, action, entity, entity_id, timestamp, ip)
+13.2 Customers
+Customer (id, name, phone, email, status, risk_level)
+CustomerAddress
+CustomerTag (VIP, Fraud, At-Risk)
+CustomerNote
+13.3 Products & Catalog
+Product
+ProductVariant
+Category
+Collection
+ProductCollection
+ProductMedia
+ProductReview (verified_purchase)
+13.4 Inventory & Warehouse
+Warehouse
+InventoryStock
+StockLedger (in/out/adjust)
+Supplier
+PurchaseOrder
+PurchaseOrderItem
+13.5 Orders & Fulfillment
+Order
+OrderItem
+OrderAddress
+OrderStatusHistory
+Shipment
+ShipmentTracking• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+15
+
+--- Page 16 ---
+ReturnRequest
+13.6 Payments
+Payment
+PaymentProof
+Refund
+StoreCredit
+13.7 Fraud & Risk
+FraudSignal (ip, device, address)
+FraudRule
+FraudCase
+Blacklist
+13.8 Courier & Logistics
+Courier
+Consignment
+CourierStatusLog
+13.9 Finance & Accounts
+Income
+Expense
+ExpenseCategory
+CODReconciliation
+ProfitSnapshot
+13.10 Marketing
+Coupon
+CouponUsage
+FlashSale
+LoyaltyPoint
+Referral
+AbandonedCart
+UTMTracking
+13.11 Support & Messaging (Website-only)
+Ticket
+TicketMessage
+TicketAttachment
+TicketSLA
+MessageThread
+Message
+MessageAttachment
+MessageTemplate• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+16
+
+--- Page 17 ---
+13.12 Notifications
+Notification
+NotificationRead
+NotificationTrigger
+13.13 POS
+POSSession
+POSSale
+POSSaleItem
+14. API Design Principles
+REST-style endpoints using Next.js Route Handlers
+Strict RBAC checks per request
+Idempotent order & payment APIs
+Pagination, filtering, and sorting for all list APIs
+Server-side validation (Zod/Prisma)
+15. Milestone-Based Delivery Plan (Recommended)
+Milestone 1: Core Foundation
+Auth, Roles, DB schema
+Storefront base
+Orders, Products, Inventory
+Milestone 2: Operations & Logistics
+Payments, Fraud, Courier automation
+Admin dashboard & reports
+Milestone 3: Growth & ERP
+Accounts, Marketing, Customization
+Messaging, Support tickets
+Milestone 4: Enterprise Expansion
+POS, Procurement, PWA
+Advanced analytics & automation
+16. Acceptance & Quality Criteria
+All modules must be demoable
+No hard-coded values
+Clean UI & responsive design• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+17
+
+--- Page 18 ---
+Source code documentation
+Load-tested core flows
+17. Post-Launch Support Expectation
+Bug fix window (30–60 days)
+Optional SLA-based support
+Upgrade & feature extension readiness
+18. Legal & Commercial Notes
+Full IP ownership transferred to client
+No license restriction
+Confidentiality required
+This document is intended to be used as a contractual scope reference.• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+18
+
+================================================================================
+FILE: Fitzy.pdf
+================================================================================
+Number of pages: 82
+
+--- Page 1 ---
+Tab
+ 
+1
+ 
+
+--- Page 2 ---
+ি ন ে চ র
+ 
+ি ল স্ট ট া
+ 
+ধ ে র
+ 
+আ ি ম
+ 
+“Shopify-level
+ 
+admin
+ 
++
+ 
+Bangladesh-first
+ 
+storefront”
+ 
+ট া ে গ 
+
